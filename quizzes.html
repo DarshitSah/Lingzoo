@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizzes</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="quizzes.css">
+    <link rel="stylesheet" href="mainProfile.css">
+    <script src="mainProfile.js"></script>
+    <script src="quizzes.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <img src="Logo img.png" alt="Logo" class="navbar-logo">
+        <span class="hamburger">≡</span>
+        <ul class="navbar-links">
+            <li><a href="mainProfile.html" data-page="learn" class="active"><i class="fas fa-book"></i> Learn</a></li>
+            <li><a href="review.html" data-page="review"><i class="fas fa-redo"></i> Review</a></li>
+            <li><a href="languages.html" data-page="languages"><i class="fas fa-globe"></i> Languages</a></li>
+            <li><a href="quizzes.html" data-page="quizzes"><i class="fas fa-question-circle"></i> Quizzes</a></li>
+            <li><a href="courses.html" data-page="courses"><i class="fas fa-graduation-cap"></i> Our Courses</a></li>
+            <li><a href="community.html" data-page="community"><i class="fas fa-users"></i> Community</a></li>
+            <li><a href="contact1.html" data-page="contact"><i class="fas fa-envelope"></i> Contact Us</a></li>
+        </ul>
+        <div class="navbar-user">
+            <a href="languages.html"><span class="flag" id="languageFlag">🌐</span></a>
+             <div class="profile-pic-container">
+                <img src="Image/Japanese guy avatar.png" alt="" class="profile-pic" id="userProfilePic">
+                <div class="profile-dropdown" id="profileDropdown">
+                    <a href="userProfile.html" class="dropdown-item" data-action="profile">My Profile</a>
+                    <a href="Index2.html" class="dropdown-item" data-action="logout">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="main-content">
+        <h2>Quiz Time</h2>
+        <p class="quizzes-description">Test your knowledge with these 10 questions in your selected language.</p>
+        <div class="quizzes-container" id="quizzesContainer">
+        </div>
+    </main>
+</body>
+</html>

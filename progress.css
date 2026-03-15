@@ -1,0 +1,131 @@
+:root {
+    --primary: #4285F4; 
+    --primary-light: #8AB4F8;
+    --primary-dark: #3367D6;
+    --secondary: #34A853; 
+    --secondary-light: #81C995;
+    --secondary-dark: #2D8E4A;
+    --accent: #FBBC05; 
+    --accent-light: #FCDA8D;
+    --accent-dark: #F9AB00;
+    --white: #FFFFFF;
+    --light-gray: #F5F5F5;
+    --medium-gray: #E0E0E0;
+    --dark-gray: #757575;
+    --black: #212121;
+    --text-primary: var(--black);
+    --text-secondary: var(--dark-gray);
+    --text-on-primary: var(--white);
+    --bg-primary: var(--white);
+    --bg-secondary: var(--light-gray);
+}
+.progress-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0.8rem 0;
+    position: fixed;
+    top: -1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-primary);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.back-btn {
+    background: var(--light-gray);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.back-btn:hover {
+    background: var(--medium-gray);
+}
+
+.back-btn i {
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.progress-bar {
+    height: 4px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+    flex: 1;
+}
+
+.progress-steps {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+}
+
+.step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 1;
+}
+.step-number {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--medium-gray);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.step-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.step.completed .step-number {
+    background: var(--secondary);
+}
+
+.step.active .step-number {
+    background: var(--primary);
+}
+
+.step.active .step-label {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+@media (max-width: 480px) {
+    .progress-container {
+        padding: 0.5rem 0;
+    }
+
+    .back-btn {
+        width: 25px;
+        height: 25px;
+    }
+
+    .back-btn i {
+        font-size: 0.8rem;
+    }
+
+    .step-number {
+        width: 25px;
+        height: 25px;
+        font-size: 0.8rem;
+    }
+    .step-label {
+        font-size: 0.7rem;
+    }
+}

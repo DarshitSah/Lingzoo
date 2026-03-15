@@ -1,0 +1,126 @@
+:root {
+    --primary: #4285F4; 
+    --primary-light: #8AB4F8;
+    --primary-dark: #3367D6;
+    --secondary: #34A853; 
+    --secondary-light: #81C995;
+    --secondary-dark: #2D8E4A;
+    --accent: #FBBC05; 
+    --accent-light: #FCDA8D;
+    --accent-dark: #F9AB00;
+    --white: #FFFFFF;
+    --light-gray: #F5F5F5;
+    --medium-gray: #E0E0E0;
+    --dark-gray: #757575;
+    --black: #212121;
+    --text-primary: var(--black);
+    --text-secondary: var(--dark-gray);
+    --text-on-primary: var(--white);
+    --bg-primary: var(--white);
+    --bg-secondary: var(--light-gray);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+.signup-container {
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    padding:1rem 2rem;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    margin-top: 4rem; 
+}
+
+.signup-container h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.signup-container p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+.signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+.form-group input,
+.form-group select {
+    padding: 0.75rem;
+    border: 1px solid var(--medium-gray);
+    border-radius: 8px;
+    font-size: 1rem;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    transition: border-color 0.3s ease;
+}
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+#signupBtn {
+    background: var(--primary);
+    color: var(--text-on-primary);
+    border: none;
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+#signupBtn:hover {
+    background: var(--primary-dark);
+}
+@media (max-width: 480px) {
+    .signup-container {
+        padding: 1.5rem;
+    }
+
+    .signup-container h2 {
+        font-size: 1.5rem;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 0.5rem;
+    }
+
+    #signupBtn {
+        padding: 0.5rem;
+        font-size: 1rem;
+    }
+}

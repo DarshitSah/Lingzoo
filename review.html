@@ -1,0 +1,87 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); 
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review</title>
+    <script src="jquery.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mainProfile.css">
+    <script src="mainProfile.js"></script>
+</head>
+<body>
+     <header class="navbar">
+        <img src="Logo img.png" alt="Logo" class="navbar-logo">
+        <span class="hamburger">≡</span>
+        <ul class="navbar-links">
+            <li><a href="mainProfile.html" data-page="learn" class="active"><i class="fas fa-book"></i> Learn</a></li>
+            <li><a href="review.html" data-page="review"><i class="fas fa-redo"></i> Review</a></li>
+            <li><a href="languages.html" data-page="languages"><i class="fas fa-globe"></i> Languages</a></li>
+            <li><a href="quizzes.html" data-page="quizzes"><i class="fas fa-question-circle"></i> Quizzes</a></li>
+            <li><a href="courses.html" data-page="courses"><i class="fas fa-graduation-cap"></i> Our Courses</a></li>
+            <li><a href="community.html" data-page="community"><i class="fas fa-users"></i> Community</a></li>
+            <li><a href="contact1.html" data-page="contact"><i class="fas fa-envelope"></i> Contact Us</a></li>
+        </ul>
+        <div class="navbar-user">
+            <a href="languages.html"><span class="flag" id="languageFlag">🌐</span></a>
+             <div class="profile-pic-container">
+                <img src="Image/Japanese guy avatar.png" alt="" class="profile-pic" id="userProfilePic">
+                <div class="profile-dropdown" id="profileDropdown">
+                    <a href="userProfile.html" class="dropdown-item" data-action="profile">My Profile</a>
+                    <a href="Index2.html" class="dropdown-item" data-action="logout">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h2>Review Your Progress</h2>
+
+        <section class="vocab-section">
+            <h3>Vocabulary Review</h3>
+            <div class="vocab-container" id="vocabContainer">
+                <!-- Vocabulary cards will be populated by JS -->
+            </div>
+        </section>
+
+        <section class="questions-section">
+            <h3>Review Questions</h3>
+            <div class="questions-container" id="questionsContainer">
+                <!-- Questions will be populated by JS -->
+            </div>
+        </section>
+    </main>
+</body>
+</html>

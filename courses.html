@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Courses</title>
+    <script src="jquery.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="courses.css">
+     <link rel="stylesheet" href="mainProfile.css">
+    <script src="mainProfile.js"></script>
+    <script src="courses.js"></script>
+</head>
+<body>
+     <header class="navbar">
+        <img src="Image/Logo img.png" alt="Logo" class="navbar-logo">
+        <span class="hamburger">≡</span>
+        <ul class="navbar-links">
+            <li><a href="mainProfile.html" data-page="learn" class="active"><i class="fas fa-book"></i> Learn</a></li>
+            <li><a href="review.html" data-page="review"><i class="fas fa-redo"></i> Review</a></li>
+            <li><a href="languages.html" data-page="languages"><i class="fas fa-globe"></i> Languages</a></li>
+            <li><a href="quizzes.html" data-page="quizzes"><i class="fas fa-question-circle"></i> Quizzes</a></li>
+            <li><a href="courses.html" data-page="courses"><i class="fas fa-graduation-cap"></i> Our Courses</a></li>
+            <li><a href="community.html" data-page="community"><i class="fas fa-users"></i> Community</a></li>
+            <li><a href="contact1.html" data-page="contact"><i class="fas fa-envelope"></i> Contact Us</a></li>
+        </ul>
+        <div class="navbar-user">
+            <a href="languages.html"><span class="flag" id="languageFlag">🌐</span></a>
+             <div class="profile-pic-container">
+                <img src="Image/Japanese guy avatar.png" alt="" class="profile-pic" id="userProfilePic">
+                <div class="profile-dropdown" id="profileDropdown">
+                    <a href="userProfile.html" class="dropdown-item" data-action="profile">My Profile</a>
+                    <a href="Index2.html" class="dropdown-item" data-action="logout">Logout</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="courses-wrapper">
+        <aside class="sidebar">
+            <h3>Modules</h3>
+            <ul class="module-nav" id="moduleNav">
+               
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <h2>Our Courses</h2>
+            <p class="courses-description">Explore our structured modules to learn your selected language effectively.</p>
+
+            <div class="modules-container" id="modulesContainer">
+                
+            </div>
+        </main>
+    </div>
+</body>
+</html>

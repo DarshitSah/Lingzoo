@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Setup - Lingzoo</title>
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="progress.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="jquery.js"></script>
+</head>
+<body>
+    <div class="progress-container">
+        <button class="back-btn" onclick="window.location.href='signup.html'"><i class="fas fa-arrow-left"></i></button>
+        <div class="progress-bar" style="width: 66%;"></div>
+        <div class="progress-steps">
+            <div class="step completed">
+                <span class="step-number">1</span>
+                <span class="step-label">Sign Up</span>
+            </div>
+            <div class="step active">
+                <span class="step-number">2</span>
+                <span class="step-label">Profile Setup</span>
+            </div>
+            <div class="step">
+                <span class="step-number">3</span>
+                <span class="step-label">Learning Goals</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-container">
+        <h2>Profile Setup</h2>
+        <p>Tell us more about yourself to personalize your learning experience.</p>
+        <div class="profile-form">
+            <div class="form-group">
+                <label for="profilePic">Profile Picture</label>
+                <input type="file" id="profilePic" name="profilePic" accept="image/*">
+            </div>
+            <div class="form-group">
+                <label for="bio">Bio</label>
+                <textarea id="bio" name="bio" placeholder="Write a short bio about yourself" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="learningLevel">Current Language Level</label>
+                <select id="learningLevel" name="learningLevel">
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </div>
+            <button type="button" id="nextBtn">Next</button>
+        </div>
+    </div>
+
+    <script src="profile.js"></script>
+</body>
+</html>

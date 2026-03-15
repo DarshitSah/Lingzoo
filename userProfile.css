@@ -1,0 +1,220 @@
+/* Define professional color palette */
+:root {
+    /* Professional Colors */
+    --primary: #1E3A8A; /* Dark Navy Blue */
+    --primary-light: #6B7280;
+    --primary-dark: #111827;
+
+    /* Accent Colors */
+    --accent: #2DD4BF; /* Teal */
+    --accent-light: #99F6E4;
+    --accent-dark: #14B8A6;
+
+    /* Neutral Colors */
+    --white: #FFFFFF;
+    --light-gray: #F9FAFB;
+    --medium-gray: #D1D5DB;
+    --dark-gray: #6B7280;
+    --black: #111827;
+
+    /* Text Colors */
+    --text-primary: var(--black);
+    --text-secondary: var(--dark-gray);
+    --text-on-primary: var(--white);
+
+    /* Background Colors */
+    --bg-primary: var(--white);
+    --bg-secondary: var(--light-gray);
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+.main-content {
+    margin-top: 80px;
+    padding: 3rem 2rem;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.profile-info-section {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--medium-gray);
+}
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.profile-pic-large-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin-bottom: 1.5rem;
+}
+.profile-pic-large {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--primary);
+}
+.profile-details h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+}
+.profile-details p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+.profile-details i {
+    color: var(--accent);
+}
+.progress-section {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid var(--medium-gray);
+}
+.progress-section h3 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.progress-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.circular-progress {
+    position: relative;
+    width: 200px;
+    height: 200px;
+}
+
+.progress-ring-circle-bg {
+    fill: none;
+    stroke: var(--medium-gray);
+    stroke-width: 10;
+}
+
+.progress-ring-circle {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 10;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+    stroke-dasharray: 565.48; 
+    stroke-dashoffset: 565.48; 
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.progress-text span {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.progress-text p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.progress-details {
+    text-align: center;
+}
+
+.progress-details p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+}
+
+.progress-details span {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+@media (max-width: 768px) {
+    .main-content {
+        padding: 2rem 1rem;
+    }
+
+    .profile-pic-large-container {
+        width: 100px;
+        height: 100px;
+    }
+
+    .circular-progress {
+        width: 150px;
+        height: 150px;
+    }
+
+    .progress-ring {
+        width: 150px;
+        height: 150px;
+    }
+
+    .progress-ring-circle-bg,
+    .progress-ring-circle {
+        cx: 75;
+        cy: 75;
+        r: 65;
+        stroke-dasharray: 408.41; 
+        stroke-dashoffset: 408.41; 
+    }
+
+    .progress-text span {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-details h2 {
+        font-size: 1.5rem;
+    }
+
+    .profile-details p {
+        font-size: 0.9rem;
+    }
+
+    .progress-section h3 {
+        font-size: 1.3rem;
+    }
+
+    .progress-details p {
+        font-size: 0.9rem;
+    }
+}
